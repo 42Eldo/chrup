@@ -40,4 +40,6 @@ interface ChrupDao {
 
     @Query("DELETE FROM entries WHERE id = :id")
     suspend fun deleteEntry(id: Long)
+    @Query("DELETE FROM entries")
+suspend fun deleteAllEntries()
 }
