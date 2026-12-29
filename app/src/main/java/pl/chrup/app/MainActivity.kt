@@ -136,8 +136,13 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                         )
-                        1 -> StatsScreen(entries = entries, flavors = allFlavors, brands = allBrands)
-                        2 -> Box(Modifier.fillMaxSize().background(NeoBrutalTokens.bg))
+                        1 -> StatsScreen(entries = entries, flavors = allFlavors, brands = allBrands, onDeleteEntry = { id -> scope.launch { dao.deleteEntry(id) } })
+                        2 -> SettingsScreen(
+    entries = entries,
+    flavors = allFlavors,
+    brands = allBrands,
+    onClearEntries = { scope.launch { dao.deleteAllEntries() } }
+)
                     }
                 }
             }
