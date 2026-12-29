@@ -253,7 +253,7 @@ fun AddFlowScreen(
                                     onCommitEntry(fl.id, selectedGrams, isHalfPack, brand.id)
                                     isHalfPack = false
                                     step = 1
-                                }
+                                BrandMarkBadge(brand.name, brand.logoKey, Modifier.align(Alignment.TopStart))}
                             }
                         ) {
                             Box(Modifier.fillMaxSize().padding(8.dp)) {
